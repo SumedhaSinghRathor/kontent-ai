@@ -1,0 +1,217 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap");
+@import "tailwindcss";
+
+:root {
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  --navy: #0b1f3a;
+  --navy-light: #132d52;
+  --navy-muted: #1e3a5f;
+  --gold: #c5a572;
+  --gold-light: #e8d5b5;
+  --gold-dark: #9a7b4a;
+  --surface: #ffffff;
+  --surface-muted: #f1f5f9;
+  --border: #e2e8f0;
+  --text-muted: #64748b;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-navy: var(--navy);
+  --color-navy-light: var(--navy-light);
+  --color-gold: var(--gold);
+  --color-gold-light: var(--gold-light);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Cormorant Garamond", Georgia, serif;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Display typography */
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Section patterns */
+.section-hero {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 50%, #0d2847 100%);
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+
+.section-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 50% at 100% 0%, rgba(197, 165, 114, 0.12) 0%, transparent 50%),
+    radial-gradient(ellipse 60% 40% at 0% 100%, rgba(30, 58, 95, 0.4) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.section-hero > * {
+  position: relative;
+  z-index: 1;
+}
+
+.section-default {
+  background: var(--surface);
+}
+
+.section-muted {
+  background: var(--surface-muted);
+}
+
+/* Eyebrow labels */
+.eyebrow {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.75rem;
+}
+
+.section-hero .eyebrow {
+  color: var(--gold-light);
+}
+
+/* Headings */
+.heading-display {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.heading-section {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--navy);
+}
+
+/* Gold accent line under headings */
+.heading-accent::after {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--gold), var(--gold-light));
+  margin-top: 1rem;
+  border-radius: 2px;
+  margin-inline: auto;
+}
+
+.heading-accent-center::after {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Banking cards */
+.card-banking {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  box-shadow:
+    0 1px 2px rgba(11, 31, 58, 0.04),
+    0 4px 16px rgba(11, 31, 58, 0.06);
+  transition:
+    box-shadow 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.card-banking:hover {
+  border-color: rgba(197, 165, 114, 0.35);
+  box-shadow:
+    0 4px 8px rgba(11, 31, 58, 0.06),
+    0 12px 32px rgba(11, 31, 58, 0.1);
+}
+
+.card-banking-dark {
+  background: linear-gradient(160deg, var(--navy-light) 0%, var(--navy) 100%);
+  border: 1px solid rgba(197, 165, 114, 0.15);
+  border-radius: 0.5rem;
+  color: #fff;
+  box-shadow: 0 8px 24px rgba(11, 31, 58, 0.2);
+}
+
+/* Rich text from CMS */
+.prose-banking {
+  color: var(--text-muted);
+  line-height: 1.75;
+}
+
+.prose-banking p + p {
+  margin-top: 1rem;
+}
+
+.prose-banking strong {
+  color: var(--foreground);
+  font-weight: 600;
+}
+
+.prose-banking a {
+  color: var(--gold-dark);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.prose-banking-light {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.prose-banking-light strong {
+  color: #fff;
+}
+
+/* Video embed */
+.video-frame {
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  border: none;
+  border-radius: 0.5rem;
+  background: var(--navy);
+}
+
+/* Nav link active state helper */
+.nav-link {
+  position: relative;
+  color: rgba(255, 255, 255, 0.85);
+  font-weight: 500;
+  font-size: 0.875rem;
+  letter-spacing: 0.02em;
+  transition: color 0.2s ease;
+}
+
+.nav-link:hover {
+  color: var(--gold-light);
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0;
+  height: 2px;
+  background: var(--gold);
+  transition: width 0.2s ease;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
